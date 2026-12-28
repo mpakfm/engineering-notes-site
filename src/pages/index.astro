@@ -8,7 +8,9 @@ const checklists = (await getCollection('checklists', ({ data }) => !data.draft)
 const topics = [...new Set(notes.flatMap((n) => n.data.tags))].slice(0, 10);
 
 const hrefFor = (collection: 'notes' | 'checklists', id: string) => `/${collection}/${slugFromContentId(id)}/`;
-const startItems = notes.slice(0, 4);
+// Вводная заметка уже есть в блоке «С чего начать».
+const startItems = notes.slice(-1);
+const recentNotes = notes.slice(0, -1).slice(0, 4);
 
 const iconThemes = ['green', 'blue', 'orange', 'violet'];
 ---
@@ -90,13 +92,13 @@ solve($problem)
         </section>
       )}
 
-      {notes.length > 1 && (
-        <section class="home-section card">
+      {recentNotes.length > 0 && (
+        <section class="home-section card" id="fresh">
           <div class="section-heading">
             <h2 class="section-title">Свежие заметки</h2>
           </div>
           <div class="entry-list">
-            {notes.slice(0, 4).map((note, index) => (
+            {recentNotes.map((note, index) => (
               <a class="entry-row" href={hrefFor('notes', note.id)}>
                 <span class={`item-icon ${iconThemes[index % iconThemes.length]}`}>//</span>
                 <span class="entry-content">
