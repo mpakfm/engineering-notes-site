@@ -70,6 +70,8 @@ jobs:
             --exclude='/.git/**' \
             --exclude='/maxchat/' \
             --exclude='/maxchat/**' \
+            --exclude='/tmp/' \
+            --exclude='/*.conf' \
             --exclude='/.github/' \
             --exclude='/.github/**' \
             --exclude='/src/' \
