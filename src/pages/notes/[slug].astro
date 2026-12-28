@@ -11,10 +11,16 @@ const { note } = Astro.props;
 const { Content } = await render(note);
 ---
 <BaseLayout title={note.data.title}>
-  <article class="card content-card">
+  <article class:list={["card", "content-card", { "signed-note": note.data.author }]}>
     <h1>{note.data.title}</h1>
     <p class="content-description">{note.data.description}</p>
-    <div class="meta">{note.data.tags.map((t: string)=><span class="tag">{t}</span>)} · {note.data.pubDate.toLocaleDateString('ru-RU')} · {note.data.readingTime}</div>
+    <div class="meta">
+      {note.data.author && <a href="/about/" rel="author">{note.data.author}</a>}
+      {note.data.tags.map((t: string) => <span class="tag">{t}</span>)}
+      <span class="note-date">
+        <time datetime={note.data.pubDate.toISOString().slice(0, 10)}>{note.data.pubDate.toLocaleDateString('ru-RU')}</time> · {note.data.readingTime}
+      </span>
+    </div>
     <Content />
   </article>
 </BaseLayout>
